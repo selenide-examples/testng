@@ -21,13 +21,13 @@ public class SelenideOrgTest extends BaseTestNGTest {
 
   @Test(enabled = false)
   public void failingMethod() {
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(Integer.MAX_VALUE));
+    $$("#user-tags a[data-tag]").shouldHave(sizeGreaterThan(Integer.MAX_VALUE));
     $("#missing-button").click();
   }
 
   @Test
   public void successfulMethod() {
-    $("#user-tags .reset-filter").shouldBe(visible).shouldHave(text("all"));
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(5));
+    $("#user-tags [data-tag=all]").shouldBe(visible).shouldHave(text("all"));
+    $$("#user-tags a[data-tag]").shouldHave(sizeGreaterThan(5));
   }
 }

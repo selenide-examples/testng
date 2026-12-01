@@ -21,11 +21,11 @@ public class ReportsNGTest extends BaseTestNGTest {
 
   @Test
   public void successfulMethod() {
-    $("#user-tags .reset-filter").shouldBe(visible);
+    $("#user-tags [data-tag=all]").shouldBe(visible);
   }
 
   @Test
   public void reportingCollections() {
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(5));
+    $$("#user-tags a[data-tag]").shouldHave(sizeGreaterThan(5));
   }
 }

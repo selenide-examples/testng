@@ -11,7 +11,7 @@ import static com.codeborne.selenide.Selenide.$$;
 public class SimpleTest extends BaseTestNGTest {
   @Test
   public void successfulMethod() {
-    $("#user-tags .reset-filter").shouldBe(visible).shouldHave(text("all"));
-    $$("#user-tags .tag").shouldHave(sizeGreaterThan(5));
+    $("#user-tags [data-tag=all]").shouldBe(visible).shouldHave(text("all"));
+    $$("#user-tags a[data-tag]").shouldHave(sizeGreaterThan(5));
   }
 }
